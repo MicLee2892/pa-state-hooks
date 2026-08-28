@@ -6,7 +6,7 @@ function TodoList() {
 
   const handleAdd = () => {
     const trimmed = input.trim();
-    if (trimmed === '') return; // guard: no empty/whitespace-only todos
+    if (trimmed === '') return;
     setTodos((prev) => [...prev, { id: Date.now(), text: trimmed }]);
     setInput('');
   };
@@ -15,8 +15,8 @@ function TodoList() {
     setTodos((prev) => prev.filter((todo) => todo.id !== id));
   };
 
-  const handleKeyDown = (e) => {
-    if (e.key === 'Enter') handleAdd();
+  const handleClearAll = () => {
+    setTodos([]);
   };
 
   return (
@@ -27,10 +27,12 @@ function TodoList() {
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          onKeyDown={handleKeyDown}
           placeholder="Add a todo..."
         />
         <button onClick={handleAdd}>Add</button>
+        <button onClick={handleClearAll} disabled={todos.length === 0}>
+          Clear All
+        </button>
       </div>
       {todos.length === 0 ? (
         <p className="empty-state">No todos yet — add one above.</p>
